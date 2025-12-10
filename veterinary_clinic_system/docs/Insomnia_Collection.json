@@ -1,0 +1,284 @@
+{
+	"_type": "export",
+	"__export_format": 4,
+	"__export_date": "2024-10-23T15:00:00.000Z",
+	"__export_source": "insomnia.desktop.app:v8.6.1",
+	"resources": [
+		{
+			"_id": "wrk_veterinaria_api",
+			"parentId": null,
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "Veterinary Clinic System API",
+			"description": "API RESTful para gerenciamento de clínica veterinária (Spring Boot)",
+			"scope": "collection",
+			"_type": "workspace"
+		},
+		{
+			"_id": "env_veterinaria_api",
+			"parentId": "wrk_veterinaria_api",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "Base Environment",
+			"data": {
+				"base_url": "http://localhost:8080/api"
+			},
+			"color": null,
+			"isPrivate": false,
+			"metaSortKey": 1700000000000,
+			"_type": "environment"
+		},
+		{
+			"_id": "fld_tutores",
+			"parentId": "wrk_veterinaria_api",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "Tutores",
+			"description": "Endpoints para a entidade Tutor",
+			"environment": {},
+			"metaSortKey": 100,
+			"_type": "request_group"
+		},
+		{
+			"_id": "req_tutor_post",
+			"parentId": "fld_tutores",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "POST /tutores (Cadastrar)",
+			"url": "{{base_url}}/tutores",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"cpf\": \"123.456.789-10\",\n\t\"nome\": \"João Silva\",\n\t\"telefone\": \"(11) 98765-4321\",\n\t\"email\": \"joao.silva@email.com\"\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"metaSortKey": 100,
+			"_type": "request"
+		},
+		{
+			"_id": "req_tutor_get_all",
+			"parentId": "fld_tutores",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "GET /tutores (Listar Todos)",
+			"url": "{{base_url}}/tutores",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 200,
+			"_type": "request"
+		},
+		{
+			"_id": "req_tutor_get_id",
+			"parentId": "fld_tutores",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "GET /tutores/{id} (Buscar por ID)",
+			"url": "{{base_url}}/tutores/1",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 300,
+			"_type": "request"
+		},
+		{
+			"_id": "req_tutor_put",
+			"parentId": "fld_tutores",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "PUT /tutores/{id} (Atualizar)",
+			"url": "{{base_url}}/tutores/1",
+			"method": "PUT",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"cpf\": \"123.456.789-10\",\n\t\"nome\": \"João Silva Atualizado\",\n\t\"telefone\": \"(11) 99999-9999\",\n\t\"email\": \"joao.atualizado@email.com\"\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"metaSortKey": 400,
+			"_type": "request"
+		},
+		{
+			"_id": "req_tutor_delete",
+			"parentId": "fld_tutores",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "DELETE /tutores/{id} (Excluir)",
+			"url": "{{base_url}}/tutores/1",
+			"method": "DELETE",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 500,
+			"_type": "request"
+		},
+		{
+			"_id": "fld_pets",
+			"parentId": "wrk_veterinaria_api",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "Pets",
+			"description": "Endpoints para a entidade Pet",
+			"environment": {},
+			"metaSortKey": 200,
+			"_type": "request_group"
+		},
+		{
+			"_id": "req_pet_post",
+			"parentId": "fld_pets",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "POST /pets (Cadastrar)",
+			"url": "{{base_url}}/pets",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"nome\": \"Bolinha\",\n\t\"dataNascimento\": \"2023-01-01\",\n\t\"especie\": \"Cachorro\",\n\t\"raca\": \"Poodle\",\n\t\"vacinacaoEmDia\": true,\n\t\"tutorId\": 1\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"metaSortKey": 100,
+			"_type": "request"
+		},
+		{
+			"_id": "req_pet_get_all",
+			"parentId": "fld_pets",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "GET /pets (Listar Todos)",
+			"url": "{{base_url}}/pets",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 200,
+			"_type": "request"
+		},
+		{
+			"_id": "req_pet_get_id",
+			"parentId": "fld_pets",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "GET /pets/{id} (Buscar por ID)",
+			"url": "{{base_url}}/pets/1",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 300,
+			"_type": "request"
+		},
+		{
+			"_id": "fld_veterinarios",
+			"parentId": "wrk_veterinaria_api",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "Veterinários",
+			"description": "Endpoints para a entidade Veterinário",
+			"environment": {},
+			"metaSortKey": 300,
+			"_type": "request_group"
+		},
+		{
+			"_id": "req_vet_post",
+			"parentId": "fld_veterinarios",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "POST /veterinarios (Cadastrar)",
+			"url": "{{base_url}}/veterinarios",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"crmv\": \"12345/SP\",\n\t\"nome\": \"Dr. Vet\",\n\t\"especialidade\": \"Clínica Geral\"\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"metaSortKey": 100,
+			"_type": "request"
+		},
+		{
+			"_id": "req_vet_get_all",
+			"parentId": "fld_veterinarios",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "GET /veterinarios (Listar Todos)",
+			"url": "{{base_url}}/veterinarios",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 200,
+			"_type": "request"
+		},
+		{
+			"_id": "fld_atendimentos",
+			"parentId": "wrk_veterinaria_api",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "Atendimentos",
+			"description": "Endpoints para a entidade Atendimento",
+			"environment": {},
+			"metaSortKey": 400,
+			"_type": "request_group"
+		},
+		{
+			"_id": "req_atendimento_post",
+			"parentId": "fld_atendimentos",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "POST /atendimentos (Registrar)",
+			"url": "{{base_url}}/atendimentos",
+			"method": "POST",
+			"body": {
+				"mimeType": "application/json",
+				"text": "{\n\t\"dataHora\": \"2024-10-23T15:30:00\",\n\t\"valor\": 150.00,\n\t\"observacoes\": \"Consulta de rotina.\",\n\t\"status\": \"AGENDADO\",\n\t\"petId\": 1,\n\t\"veterinarioIds\": [1]\n}"
+			},
+			"parameters": [],
+			"headers": [
+				{
+					"name": "Content-Type",
+					"value": "application/json"
+				}
+			],
+			"metaSortKey": 100,
+			"_type": "request"
+		},
+		{
+			"_id": "req_atendimento_get_id",
+			"parentId": "fld_atendimentos",
+			"modified": 1700000000000,
+			"created": 1700000000000,
+			"name": "GET /atendimentos/{id} (Buscar por ID)",
+			"url": "{{base_url}}/atendimentos/1",
+			"method": "GET",
+			"body": {},
+			"parameters": [],
+			"headers": [],
+			"metaSortKey": 200,
+			"_type": "request"
+		}
+	]
+}
